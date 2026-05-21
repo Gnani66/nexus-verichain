@@ -1,0 +1,10 @@
+export { default as Navbar } from "./Navbar";
+export { default as Hero } from "./Hero";
+export { default as PrototypeScope } from "./PrototypeScope";
+export { default as Problem } from "./Problem";
+export { default as CredentialFlow } from "./CredentialFlow";
+export { default as Features } from "./Features";
+export { default as DemoRoles } from "./DemoRoles";
+export { default as Architecture } from "./Architecture";
+export { default as CTA } from "./CTA";
+export { default as Footer } from "./Footer";

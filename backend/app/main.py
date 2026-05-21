@@ -1,14 +1,23 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.routes import auth, institution, credential, verification, student, admin
 
-app = FastAPI()
+app = FastAPI(title="VeriChain Nexus API", version="1.0.0")
 
-app.include_router(auth.router, prefix="/auth")
-app.include_router(institution.router, prefix="/institution")
-app.include_router(credential.router, prefix="/credential")
-app.include_router(verification.router, prefix="/verification")
-app.include_router(student.router, prefix="/student")
-app.include_router(admin.router, prefix="/admin")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth.router, prefix="/auth", tags=["Auth"])
+app.include_router(institution.router, prefix="/institution", tags=["Institution"])
+app.include_router(credential.router, prefix="/credential", tags=["Credential"])
+app.include_router(verification.router, prefix="/verification", tags=["Verification"])
+app.include_router(student.router, prefix="/student", tags=["Student"])
+app.include_router(admin.router, prefix="/admin", tags=["Admin"])
 
 
 @app.get("/")
