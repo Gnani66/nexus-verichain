@@ -7,26 +7,17 @@ const roles = [
   {
     title: "Issuer",
     description: "Create a credential and submit proof to the registry.",
-    label: "Live",
     href: "/issuer",
   },
   {
     title: "Student",
     description: "Open the credential view and share a proof link.",
-    label: "Live",
     href: "/student",
   },
   {
     title: "Verifier",
     description: "Check authenticity, status, issuer, and transaction reference.",
-    label: "Live",
     href: "/verify",
-  },
-  {
-    title: "Admin",
-    description: "Manage trusted issuers and revocation policies.",
-    label: "Upcoming",
-    href: "#architecture",
   },
 ];
 
@@ -61,15 +52,6 @@ export default function DemoRoles() {
             >
               <div>
                 <h3 className="text-xl font-semibold text-[#151515]">{role.title}</h3>
-                <span
-                  className={`mt-2 inline-flex px-2.5 py-1 text-xs font-medium ${
-                    role.label === "Live"
-                      ? "bg-[#E5F3EA] text-[#17623B]"
-                      : "bg-[#ECE8DC] text-[#62605A]"
-                  }`}
-                >
-                  {role.label}
-                </span>
               </div>
               <p className="text-base leading-7 text-[#4B4A45]">{role.description}</p>
               <ArrowRight className="size-4 text-[#76736B] transition-transform group-hover:translate-x-1 group-hover:text-[#135E59]" />

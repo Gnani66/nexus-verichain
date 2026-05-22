@@ -16,7 +16,7 @@
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.5",
     "@types/node": "^25.9.1",
     "ethers": "^6.16.0",
-    "hardhat": "^3.4.5",
+    "hardhat": "^3.5.1",
     "typescript": "^6.0.3"
   },
   "type": "module",

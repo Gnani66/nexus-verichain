@@ -1,3 +1,5 @@
+"use client";
+
 import { Clock, Building2, Files, ShieldCheck } from "lucide-react";
 import StatCard from "@/src/components/dashboard/StatCard";
 

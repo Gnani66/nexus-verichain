@@ -9,6 +9,8 @@ const pageTitles: Record<string, string> = {
   credentials: "Credentials",
   share: "Share Center",
   history: "Verification History",
+  overview: "Overview",
+  wallet: "Identity Wallet",
   onboarding: "Institution Onboarding",
   issued: "Issued Credentials",
   revoked: "Revoked Credentials",
@@ -20,6 +22,8 @@ const pageTitles: Record<string, string> = {
   approved: "Approved Issuers",
   reports: "Reports",
   settings: "Settings",
+  issue: "Issue Certificate",
+  audit: "Audit Trail",
 };
 
 export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {

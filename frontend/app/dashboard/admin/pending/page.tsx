@@ -9,6 +9,8 @@ import {
   CheckCircle,
   XCircle,
   Loader2,
+  Shield,
+  Mail,
 } from "lucide-react";
 import apiClient from "@/lib/api";
 
@@ -16,10 +18,14 @@ interface Institution {
   id: string;
   institution_name: string;
   website: string;
+  official_email: string;
   wallet_address: string;
   institution_type: string;
   proof_url: string;
   status: string;
+  trust_score: number;
+  website_valid: boolean;
+  domain_match: boolean;
 }
 
 export default function AdminPendingPage() {
@@ -118,17 +124,45 @@ export default function AdminPendingPage() {
                   </a>
                 </div>
                 <div className="flex items-center gap-2 text-[#4B4A45]">
+                  <Mail className="size-4 shrink-0 text-[#62605A]" />
+                  <span className="truncate">{inst.official_email}</span>
+                </div>
+                <div className="flex items-center gap-2 text-[#4B4A45]">
                   <Wallet className="size-4 shrink-0 text-[#62605A]" />
                   <span className="font-mono text-xs">
                     {inst.wallet_address.slice(0, 10)}...
                     {inst.wallet_address.slice(-6)}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-[#4B4A45] sm:col-span-2">
+                <div className="flex items-center gap-2 text-[#4B4A45]">
                   <span className="text-xs font-medium uppercase tracking-[0.1em] text-[#62605A]">
                     Type:
                   </span>
                   <span className="capitalize">{inst.institution_type}</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#151515]/10 bg-[#F7F5F0] px-3 py-1.5">
+                  <Shield className={`size-3.5 ${inst.trust_score >= 80 ? "text-[#17623B]" : inst.trust_score >= 50 ? "text-[#8B6F00]" : "text-red-600"}`} />
+                  <span className="text-xs font-medium text-[#4B4A45]">
+                    Trust:{" "}
+                    <span className={`font-semibold ${inst.trust_score >= 80 ? "text-[#17623B]" : inst.trust_score >= 50 ? "text-[#8B6F00]" : "text-red-600"}`}>
+                      {inst.trust_score}
+                    </span>
+                  </span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#151515]/10 bg-[#F7F5F0] px-3 py-1.5">
+                  <span className={`size-1.5 rounded-full ${inst.website_valid ? "bg-[#17623B]" : "bg-red-600"}`} />
+                  <span className="text-xs text-[#4B4A45]">
+                    Website {inst.website_valid ? "Valid" : "Invalid"}
+                  </span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#151515]/10 bg-[#F7F5F0] px-3 py-1.5">
+                  <span className={`size-1.5 rounded-full ${inst.domain_match ? "bg-[#17623B]" : "bg-red-600"}`} />
+                  <span className="text-xs text-[#4B4A45]">
+                    Domain {inst.domain_match ? "Match" : "Mismatch"}
+                  </span>
                 </div>
               </div>
             </div>

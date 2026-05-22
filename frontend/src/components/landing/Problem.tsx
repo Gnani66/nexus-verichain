@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 
 const problems = [
-  ["01", "PDFs are easy to forge", "A screenshot or edited file gives employers no reliable proof that a credential is real."],
-  ["02", "Manual checks are slow", "Institutions still answer verification requests through email, forms, and repeated admin work."],
-  ["03", "Students lack portability", "A credential should move with the holder instead of staying trapped in one portal."],
-  ["04", "Employers need proof fast", "Hiring teams need to verify issuer, status, and revocation without waiting for a manual response."],
+  ["PDFs are easy to forge", "A screenshot or edited file gives employers no reliable proof that a credential is real."],
+  ["Manual checks are slow", "Institutions still answer verification requests through email, forms, and repeated admin work."],
+  ["Students lack portability", "A credential should move with the holder instead of staying trapped in one portal."],
+  ["Employers need proof fast", "Hiring teams need to verify issuer, status, and revocation without waiting for a manual response."],
 ];
 
 export default function Problem() {
@@ -29,9 +29,8 @@ export default function Problem() {
           </div>
 
           <div className="grid border border-[#151515]/10 bg-[#FFFEFA] sm:grid-cols-2">
-            {problems.map(([number, title, description]) => (
+            {problems.map(([title, description]) => (
               <div key={title} className="border-b border-[#151515]/10 p-6 last:border-b-0 sm:border-r sm:last:border-r-0 sm:[&:nth-child(2n)]:border-r-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
-                <p className="mb-5 font-mono text-sm text-[#76736B]">{number}</p>
                 <h3 className="text-xl font-semibold text-[#151515]">{title}</h3>
                 <p className="mt-2 text-lg leading-8 text-[#4B4A45]">{description}</p>
               </div>

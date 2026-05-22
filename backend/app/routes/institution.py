@@ -1,18 +1,10 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
-from typing import Optional
 from postgrest.exceptions import APIError
 from app.database.supabase import get_supabase
+from app.schemas.institution_schema import InstitutionCreate
+from app.services.trust_service import run_trust_engine
 
 router = APIRouter()
-
-
-class InstitutionCreate(BaseModel):
-    institution_name: str
-    website: str
-    wallet_address: str
-    institution_type: str
-    proof_url: Optional[str] = ""
 
 
 def _db():
@@ -57,15 +49,21 @@ def register_institution(institution: InstitutionCreate):
             detail="An institution with this wallet address is already registered",
         )
 
+    trust = run_trust_engine(institution.website, institution.official_email)
+
     data = (
         _db()
         .table("institutions")
         .insert({
             "institution_name": institution.institution_name,
             "website": institution.website,
+            "official_email": institution.official_email,
             "wallet_address": institution.wallet_address,
             "institution_type": institution.institution_type,
             "proof_url": institution.proof_url,
+            "trust_score": trust["score"],
+            "website_valid": trust["website_valid"],
+            "domain_match": trust["domain_match"],
             "status": "pending",
         })
         .execute()
@@ -74,6 +72,7 @@ def register_institution(institution: InstitutionCreate):
     return {
         "success": True,
         "message": "Institution registration submitted for review",
+        "trust": trust,
         "data": data.data[0] if data.data else None,
     }
 
@@ -106,6 +105,24 @@ def get_approved_institutions():
         .execute()
     )
     return {"success": True, "data": data.data}
+
+
+@router.get("/stats")
+def institution_stats():
+    try:
+        students = _db().table("users").select("id").eq("role", "student").execute()
+        creds = _db().table("credentials").select("id").execute()
+        recent_data = _db().table("credentials").select("*").limit(5).execute()
+        return {
+            "success": True,
+            "data": {
+                "total_students": len(students.data) if students.data else 0,
+                "total_credentials": len(creds.data) if creds.data else 0,
+                "recent_credentials": recent_data.data or [],
+            },
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @router.patch("/approve/{institution_id}")

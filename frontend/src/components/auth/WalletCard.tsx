@@ -2,22 +2,50 @@
 
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { Wallet } from "lucide-react";
-import { SiWalletconnect } from "react-icons/si";
-import { FcGoogle } from "react-icons/fc";
+import { Building2, Briefcase, ShieldCheck, GraduationCap, ArrowRight } from "lucide-react";
 import RoleBadge from "./RoleBadge";
 
-const wallets = [
-  { icon: Wallet, label: "Connect MetaMask", iconClass: "text-orange-500" },
-  { icon: FcGoogle, label: "Continue with Google", iconClass: "" },
-  { icon: SiWalletconnect, label: "WalletConnect", iconClass: "text-[#135E59]" },
-];
+const roleConfig: Record<string, { title: string; description: string; action: string; href: string }> = {
+  institution: {
+    title: "Register Your Institution",
+    description: "Complete verification to start issuing blockchain credentials.",
+    action: "Begin Registration",
+    href: "/dashboard/institution/onboarding",
+  },
+  employer: {
+    title: "Verify Credentials",
+    description: "Verify candidate credentials instantly on-chain.",
+    action: "Go to Verification",
+    href: "/dashboard/employer",
+  },
+  student: {
+    title: "Student Dashboard",
+    description: "View and manage your blockchain credentials.",
+    action: "Sign In",
+    href: "/login?role=student",
+  },
+  admin: {
+    title: "Admin Panel",
+    description: "Manage issuers and platform operations.",
+    action: "Go to Admin",
+    href: "/dashboard/admin/pending",
+  },
+};
+
+const roleIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  institution: Building2,
+  employer: Briefcase,
+  student: GraduationCap,
+  admin: ShieldCheck,
+};
 
 export default function WalletCard({ role }: { role: string }) {
   const router = useRouter();
+  const config = roleConfig[role] || roleConfig.student;
+  const Icon = roleIcons[role] || GraduationCap;
 
-  const handleConnect = () => {
-    router.push(`/dashboard/${role}`);
+  const handleProceed = () => {
+    router.push(config.href);
   };
 
   return (
@@ -31,41 +59,42 @@ export default function WalletCard({ role }: { role: string }) {
         </div>
       </div>
 
-      <h2 className="text-xl font-semibold text-[#151515]">Connect Wallet</h2>
-      <p className="mt-1 text-sm text-[#4B4A45]">
-        Pick your connection method
-      </p>
-
-      <div className="mt-6 space-y-3">
-        {wallets.map((wallet) => {
-          const Icon = wallet.icon;
-          return (
-            <motion.button
-              key={wallet.label}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleConnect}
-              className="flex w-full items-center gap-4 border border-[#151515]/10 bg-[#F7F5F0] px-5 py-3.5 text-left text-sm font-medium text-[#151515] transition-colors hover:bg-[#EDEAE2]"
-            >
-              <Icon className={`size-5 shrink-0 ${wallet.iconClass}`} />
-              {wallet.label}
-            </motion.button>
-          );
-        })}
+      <div className="flex flex-col items-center text-center">
+        <div className="flex size-16 items-center justify-center rounded-full bg-[#EFECE3]">
+          <Icon className="size-8 text-[#62605A]" />
+        </div>
+        <h2 className="mt-5 text-xl font-semibold text-[#151515]">
+          {config.title}
+        </h2>
+        <p className="mt-2 text-sm text-[#4B4A45]">
+          {config.description}
+        </p>
       </div>
-
-      <p className="mt-6 text-xs leading-5 text-[#76736B]">
-        By continuing, you agree to our Terms of Service and Privacy Policy.
-      </p>
 
       <motion.button
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        onClick={handleConnect}
-        className="mt-6 flex w-full items-center justify-center bg-[#151515] px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#2A2925]"
+        onClick={handleProceed}
+        className="mt-8 flex w-full items-center justify-center gap-2 bg-[#151515] px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#2A2925]"
       >
-        Continue to Dashboard
+        {config.action} <ArrowRight className="size-4" />
       </motion.button>
+
+      {role === "institution" && (
+        <p className="mt-4 text-center text-xs text-[#76736B]">
+          Already registered?{" "}
+          <button
+            onClick={() => router.push("/dashboard/institution")}
+            className="text-[#135E59] underline underline-offset-2 hover:text-[#0E4E4A]"
+          >
+            Go to Dashboard
+          </button>
+        </p>
+      )}
+
+      <p className="mt-6 text-xs leading-5 text-[#76736B]">
+        By continuing, you agree to our Terms of Service and Privacy Policy.
+      </p>
     </div>
   );
 }

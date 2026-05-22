@@ -19,7 +19,8 @@ export default function InstitutionForm({ role }: { role: string }) {
     register,
     handleSubmit,
     watch,
-    formState: { errors, isValid, trigger },
+    trigger,
+    formState: { errors, isValid },
   } = useForm<InstitutionFormData>({
     resolver: zodResolver(institutionSchema),
     mode: "onChange",
@@ -30,7 +31,7 @@ export default function InstitutionForm({ role }: { role: string }) {
   const handleNext = async () => {
     const fields: (keyof InstitutionFormData)[] =
       step === 0
-        ? ["institution_name", "website", "institution_type"]
+        ? ["institution_name", "website", "official_email", "institution_type"]
         : ["wallet_address"];
     const valid = await trigger(fields);
     if (valid) setStep((s) => s + 1);
@@ -92,6 +93,26 @@ export default function InstitutionForm({ role }: { role: string }) {
                 {errors.website.message}
               </p>
             )}
+          </div>
+          <div>
+            <label className="text-sm font-medium text-[#151515]">
+              Official Email
+            </label>
+            <input
+              type="email"
+              {...register("official_email")}
+              placeholder="registrar@institution.edu"
+              className="mt-1.5 block w-full border border-[#151515]/10 bg-[#F7F5F0] px-4 py-3 text-sm text-[#151515] placeholder:text-[#76736B] focus:border-[#135E59]/40 focus:outline-none"
+            />
+            {errors.official_email && (
+              <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
+                <X className="size-3" />
+                {errors.official_email.message}
+              </p>
+            )}
+            <p className="mt-1.5 text-xs text-[#62605A]">
+              Used to verify domain ownership (e.g. registrar@cit.edu)
+            </p>
           </div>
           <div>
             <label className="text-sm font-medium text-[#151515]">
@@ -172,6 +193,12 @@ export default function InstitutionForm({ role }: { role: string }) {
                 <span className="text-[#62605A]">Website</span>
                 <span className="font-medium text-[#151515]">
                   {values.website}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#62605A]">Official Email</span>
+                <span className="font-medium text-[#151515]">
+                  {values.official_email}
                 </span>
               </div>
               <div className="flex justify-between">

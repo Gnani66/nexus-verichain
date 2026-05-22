@@ -5,32 +5,26 @@ import { motion } from "framer-motion";
 const features = [
   {
     title: "On-chain credential registry",
-    status: "Live",
     description: "Stores the proof reference and credential status so verification does not depend on a private database alone.",
   },
   {
     title: "Public verifier route",
-    status: "Live",
     description: "A verifier can open a credential link and read issuer, holder, status, and transaction reference.",
   },
   {
     title: "Revocation-ready status model",
-    status: "Live",
     description: "The registry model is designed to mark a credential as active or revoked after issuance.",
   },
   {
     title: "QR proof sharing",
-    status: "Live",
     description: "Credentials can be converted into a shareable QR route for quick checks during hiring or admission.",
   },
   {
     title: "Wallet-ready architecture",
-    status: "Upcoming",
     description: "The frontend and contract layer are prepared for wallet-based issuer and holder actions.",
   },
   {
     title: "Audit trail by transaction hash",
-    status: "Live",
     description: "Every verification view can show the chain reference used to validate the credential proof.",
   },
 ];
@@ -69,17 +63,8 @@ export default function Features() {
               transition={{ delay: index * 0.04 }}
               className="bg-[#FFFEFA] p-6"
             >
-              <div className="mb-5 flex items-center justify-between gap-3">
+              <div className="mb-5">
                 <h3 className="text-lg font-semibold text-[#151515]">{feature.title}</h3>
-                <span
-                  className={`shrink-0 px-2.5 py-1 text-xs font-medium ${
-                    feature.status === "Live"
-                      ? "bg-[#E5F3EA] text-[#17623B]"
-                      : "bg-[#ECE8DC] text-[#62605A]"
-                  }`}
-                >
-                  {feature.status}
-                </span>
               </div>
               <p className="text-base leading-7 text-[#4B4A45]">{feature.description}</p>
             </motion.article>

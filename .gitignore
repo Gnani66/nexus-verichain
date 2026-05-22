@@ -1,48 +1,98 @@
+# ================================================
+# VeriChain Nexus - Professional .gitignore
+# ================================================
+
 # ============================
 # Python / Backend
 # ============================
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
 *.so
 *.egg-info/
+*.egg
 dist/
 build/
-*.egg
+*.egg-link
+.pytest_cache/
+.mypy_cache/
+*.db
+*.sqlite3
 backend/venv/
-backend/.env
+backend/.venv/
+backend/**/*.pyc
+backend/**/__pycache__/
+backend/**/.env
+backend/**/uploads/
+backend/**/rendered/
+backend/**/*.log
 
 # ============================
-# Node / Frontend & Smart Contracts
+# Node.js / Frontend & Smart Contracts
 # ============================
+# Dependencies
 node_modules/
 .pnp
 .pnp.*
+.pnp-store
+.npm
+.yarn
 .yarn/*
 !.yarn/patches
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+package-lock.json
+pnpm-lock.yaml
 
 # Next.js
+.npm
 .next/
 out/
-build
+next-env.d.ts
+.next-env.d.ts
+.turbo/
 
-# Hardhat
-artifacts/
-cache/
-types/
-coverage/
-.gas-snapshot
-/snapshots
+# Hardhat / Smart Contracts
+smart-contracts/artifacts/
+smart-contracts/cache/
+smart-contracts/typechain/
+smart-contracts/coverage/
+smart-contracts/.gas-report
+smart-contracts/.broadcast/
+smart-contracts/node_modules/
+smart-contracts/*.json
+!smart-contracts/package.json
+!smart-contracts/tsconfig.json
+!smart-contracts/hardhat.config.ts
+smart-contracts/ignition/deployments/
 
 # ============================
-# Environment Files
+# Environment & Secrets
 # ============================
 .env
 .env.*
+.env.local
+.env.development
+.env.production
+.env.staging
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+secrets.json
+wallet_keystore.json
+*-secret*
+*_secret*
+
+# Keep example files only
 !.env.example
 !.env.local.example
+!.env.development.example
+!.env.production.example
 
 # ============================
 # IDE & Editor
@@ -53,26 +103,117 @@ coverage/
 *.swo
 *~
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+*.sublime-*
+.vs/
+*.kate
+*.code-workspace
+
+# Settings
+.settings/
+.mono/
+.omnisharp/
 
 # ============================
 # Logs & Debug
 # ============================
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+bun-debug.log*
+*.trace
 
 # ============================
-# TypeScript
+# Testing & Coverage
 # ============================
+coverage/
+coverage.json
+coverage/
+.nyc_output/
+htmlcov/
+*.lcov
+*.clover
+*.profraw
+*.profdata
+
+# ============================
+# Build Artifacts
+# ============================
+dist/
+.out/
+build/
+lib/
+es/
 *.tsbuildinfo
-next-env.d.ts
+*.tsbuildinfo.backup
+.next/
+.nuxt/
+.output/
+.wasm-pack/
+
+# ABI outputs
+abis/*.json
+!abis/.gitkeep
 
 # ============================
-# Deploy / Misc
+# Temporary / Uploaded Files
 # ============================
-.vercel
-*.pem
-/coverage
+uploads/
+rendered/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+
+# ============================
+# OS Generated
+# ============================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[BBb]ackup*
+*.bak
+*~
+.AppleDouble
+.LSOverride
+
+# ============================
+# Ignore specific files
+# ============================
+*.backup
+*.orig
+*.old
+*.rej
+*.orig.*
+*.patch
+*.diff
+
+# Local development files
+*.local.settings.json
+appsettings.Development.json
+appsettings.Local.json
+
+# Ignore any files with "secret" or "credential" in name
+**/secret*
+**/credential*
+**/private*
+**/*.private
+
+# JWT Keys (if any)
+jwtRS256.key
+jwtRS256.key.pub
+*.jwt

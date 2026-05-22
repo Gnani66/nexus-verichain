@@ -1,15 +1,16 @@
+"use client";
+
 import {
   GraduationCap,
   Building2,
   Briefcase,
   ShieldCheck,
-  type LucideIcon,
 } from "lucide-react";
 
 export interface Role {
   title: string;
   description: string;
-  icon: LucideIcon;
+  icon: React.ComponentType<{ className?: string }>;
   route: string;
 }
 

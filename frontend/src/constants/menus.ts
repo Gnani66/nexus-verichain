@@ -1,3 +1,5 @@
+"use client";
+
 import {
   LayoutDashboard,
   FilePlus,
@@ -15,6 +17,9 @@ import {
   Clock,
   CheckCircle,
   FileText,
+  Upload,
+  ClipboardList,
+  XCircle,
 } from "lucide-react";
 
 export interface MenuItem {
@@ -33,12 +38,12 @@ export const roleMenus: Record<string, MenuItem[]> = {
     { label: "Settings", icon: Settings, href: "/dashboard/student/settings" },
   ],
   institution: [
-    { label: "Overview", icon: LayoutDashboard, href: "/dashboard/institution" },
-    { label: "Issue Credential", icon: FilePlus, href: "/dashboard/institution/onboarding" },
-    { label: "Issued Credentials", icon: Files, href: "/dashboard/institution/issued" },
-    { label: "Revoked Credentials", icon: ShieldAlert, href: "/dashboard/institution/revoked" },
-    { label: "Analytics", icon: BarChart3, href: "/dashboard/institution/analytics" },
-    { label: "Settings", icon: Settings, href: "/dashboard/institution/settings" },
+    { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard/institution" },
+    { label: "Issue Certificate", icon: Award, href: "/dashboard/institution/issue" },
+    { label: "Upload Students", icon: Upload, href: "/dashboard/institution/upload-students" },
+    { label: "Upload History", icon: ClipboardList, href: "/dashboard/institution/upload-history" },
+    { label: "Revoked Credentials", icon: XCircle, href: "/dashboard/institution/revoked" },
+    { label: "Audit Trail", icon: ScrollText, href: "/dashboard/institution/audit" },
   ],
   employer: [
     { label: "Overview", icon: LayoutDashboard, href: "/dashboard/employer" },

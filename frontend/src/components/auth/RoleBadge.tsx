@@ -1,3 +1,5 @@
+"use client";
+
 import { GraduationCap, Building2, Briefcase, ShieldCheck } from "lucide-react";
 
 const roleConfig: Record<
