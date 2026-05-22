@@ -28,8 +28,8 @@ if r.status_code == 200:
     # Update wallet_address directly via API - we need to use the backend's supabase
     # Actually let me write to supabase directly from here
     import os
-    os.environ["SUPABASE_URL"] = "https://fbyootcndkdahawpzgfe.supabase.co"
-    os.environ["SUPABASE_KEY"] = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZieW9vdGNuZGtkYWhhd3B6Z2ZlIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0NDc4MTg5OSwiZXhwIjoyMDYwMzU3ODk5fQ.ZMzVxVbFQ7v0xW3Y6Bvs7fyBFLzHpfvkIVt62FsPFm8"
+    os.environ["SUPABASE_URL"] = "https://fbyootcndkdahawpzpfe.supabase.co"  # Replace with your real URL
+    os.environ["SUPABASE_KEY"] = "YOUR_SUPABASE_SERVICE_ROLE_KEY_HERE"  # Replace with env var
     sys.path.insert(0, ".")
     from app.database.supabase import get_supabase
     db = get_supabase()
